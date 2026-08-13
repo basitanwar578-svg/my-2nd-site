@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SocialEaz — The Operating System for Modern Digital Business</title>
+<meta name="description" content="SocialEaz unifies advertising, CRM, marketplace, wallet and analytics into one workspace built for modern digital businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#0a0d17;
+  --bg-alt:#0d1220;
+  --surface:#121729;
+  --surface-2:#1a2138;
+  --surface-3:#212a45;
+  --border:rgba(255,255,255,0.09);
+  --border-soft:rgba(255,255,255,0.05);
+  --primary:#4c5fff;
+  --primary-bright:#6e7bff;
+  --violet:#8b5cf6;
+  --accent:#ffb020;
+  --accent-dim:#c98a1f;
+  --text:#eef0fb;
+  --text-dim:#9aa3c4;
+  --text-faint:#5f6789;
+  --success:#3ddc97;
+  --danger:#ff6b6b;
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --radius-sm:10px;
+  --radius:16px;
+  --radius-lg:24px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --max:1240px;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer;}
+ul{list-style:none;}
+.container{max-width:var(--max); margin:0 auto; padding:0 28px;}
+::selection{background:var(--primary); color:#fff;}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px;}
+
+/* background texture */
+body::before{
+  content:'';
+  position:fixed; inset:0; z-index:-2;
+  background:
+    radial-gradient(ellipse 900px 500px at 15% -5%, rgba(76,95,255,0.20), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 90% 10%, rgba(139,92,246,0.14), transparent 55%),
+    radial-gradient(ellipse 800px 600px at 50% 100%, rgba(76,95,255,0.08), transparent 60%),
+    var(--bg);
+}
+body::after{
+  content:'';
+  position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image: radial-gradient(ellipse 100% 60% at 50% 0%, black 40%, transparent 100%);
+}
+
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; letter-spacing:-0.02em; line-height:1.12;}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--accent); background:rgba(255,176,32,0.08); border:1px solid rgba(255,176,32,0.25);
+  padding:6px 14px; border-radius:100px; margin-bottom:20px;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent); box-shadow:0 0 8px var(--accent);}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:14px 26px; border-radius:12px; font-weight:600; font-size:15px;
+  border:1px solid transparent; transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease);
+  white-space:nowrap; position:relative; overflow:hidden;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--violet));
+  color:#fff; box-shadow:0 8px 24px -8px rgba(76,95,255,0.6);
+}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 32px -8px rgba(76,95,255,0.75);}
+.btn-primary::after{
+  content:''; position:absolute; inset:0; background:linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform:translateX(-120%) skewX(-15deg); transition:transform .6s;
+}
+.btn-primary:hover::after{transform:translateX(120%) skewX(-15deg);}
+.btn-ghost{
+  background:rgba(255,255,255,0.03); color:var(--text); border-color:var(--border);
+  backdrop-filter:blur(10px);
+}
+.btn-ghost:hover{background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2); transform:translateY(-2px);}
+.btn-dark{background:var(--surface-3); color:var(--text); border-color:var(--border);}
+.btn-dark:hover{background:var(--surface-2); transform:translateY(-2px);}
+.btn-sm{padding:9px 16px; font-size:13px; border-radius:9px;}
+.btn-block{width:100%;}
+.btn[disabled]{opacity:0.6; cursor:not-allowed; transform:none !important;}
+
+/* ============ HEADER ============ */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  padding:14px 0;
+  transition:background .3s, border-color .3s, padding .3s;
+  border-bottom:1px solid transparent;
+}
+header.scrolled{
+  background:rgba(10,13,23,0.78); backdrop-filter:blur(16px) saturate(140%);
+  border-bottom-color:var(--border); padding:10px 0;
+}
+.nav-wrap{display:flex; align-items:center; justify-content:space-between; gap:20px;}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:700; font-size:19px;}
+.brand-mark{
+  width:34px; height:34px; border-radius:9px;
+  background:linear-gradient(135deg,var(--primary),var(--violet));
+  display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:700;
+  box-shadow:0 4px 14px -2px rgba(76,95,255,0.65);
+  flex-shrink:0;
+}
+.nav-links{display:flex; align-items:center; gap:4px;}
+.nav-links a{
+  padding:9px 15px; border-radius:9px; font-size:14.5px; font-weight:500; color:var(--text-dim);
+  transition:color .2s, background .2s; position:relative;
+}
+.nav-links a:hover{color:var(--text); background:rgba(255,255,255,0.05);}
+.nav-links a.active{color:var(--text);}
+.nav-links a.active::after{
+  content:''; position:absolute; left:15px; right:15px; bottom:2px; height:2px;
+  background:linear-gradient(90deg,var(--primary),var(--accent)); border-radius:2px;
+}
+.nav-right{display:flex; align-items:center; gap:10px;}
+.lang-select{
+  background:rgba(255,255,255,0.04); border:1px solid var(--border); color:var(--text-dim);
+  padding:9px 12px; border-radius:9px; font-size:13.5px; font-family:inherit; display:flex; gap:6px; align-items:center;
+}
+.hamburger{display:none; flex-direction:column; gap:4px; width:38px; height:38px; align-items:center; justify-content:center; border-radius:9px; border:1px solid var(--border); background:rgba(255,255,255,0.03);}
+.hamburger span{width:18px; height:2px; background:var(--text); border-radius:2px; transition:transform .3s, opacity .3s;}
+.hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+.mobile-menu{
+  position:fixed; inset:0; z-index:190; background:rgba(8,10,18,0.98); backdrop-filter:blur(20px);
+  display:flex; flex-direction:column; padding:100px 28px 40px;
+  transform:translateY(-100%); transition:transform .4s var(--ease); opacity:0;
+}
+.mobile-menu.open{transform:translateY(0); opacity:1;}
+.mobile-menu a{font-family:var(--font-display); font-size:26px; padding:14px 0; border-bottom:1px solid var(--border-soft); color:var(--text);}
+.mobile-menu .mm-actions{margin-top:24px; display:flex; flex-direction:column; gap:12px;}
+
+/* ============ PAGES / ROUTER ============ */
+.page{display:none; animation:pageIn .5s var(--ease);}
+.page.active{display:block;}
+@keyframes pageIn{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+section{padding:100px 0;}
+.section-tight{padding:60px 0;}
+@media(max-width:768px){ section{padding:64px 0;} }
+
+.section-head{max-width:640px; margin-bottom:56px;}
+.section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+.section-head h2{font-size:clamp(28px,4vw,42px); margin-bottom:14px;}
+.section-head p{color:var(--text-dim); font-size:17px;}
+
+/* ============ HERO ============ */
+.hero{padding:170px 0 100px; position:relative;}
+.hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:50px; align-items:center;}
+.hero h1{font-size:clamp(38px,5.4vw,64px); margin-bottom:20px;}
+.hero h1 .grad{background:linear-gradient(120deg,var(--primary-bright),var(--violet) 60%,var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.hero p.lead{font-size:18px; color:var(--text-dim); max-width:520px; margin-bottom:34px;}
+.hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:40px;}
+.hero-meta{display:flex; gap:28px; flex-wrap:wrap;}
+.hero-meta div{display:flex; flex-direction:column; gap:2px;}
+.hero-meta strong{font-family:var(--font-mono); font-size:20px; color:var(--text);}
+.hero-meta span{font-size:12.5px; color:var(--text-faint);}
+
+/* ecosystem + dashboard visual */
+.hero-visual{position:relative; height:480px; perspective:1400px;}
+.orbit-wrap{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;}
+.orbit-ring{position:absolute; border:1px dashed rgba(255,255,255,0.10); border-radius:50%; animation:spin 40s linear infinite;}
+.orbit-ring.r1{width:340px; height:340px;}
+.orbit-ring.r2{width:340px; height:340px; animation-duration:60s; animation-direction:reverse; border-style:solid; border-color:rgba(255,255,255,0.05);}
+@keyframes spin{to{transform:rotate(360deg);}}
+.orbit-core{
+  position:relative; z-index:3; width:104px; height:104px; border-radius:26px;
+  background:linear-gradient(145deg,var(--primary),var(--violet));
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  font-family:var(--font-display); font-weight:700; font-size:13px; color:#fff; letter-spacing:-0.01em;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.15) inset, 0 20px 60px -12px rgba(76,95,255,0.8);
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);}}
+.node{
+  position:absolute; z-index:4; display:flex; align-items:center; gap:8px;
+  background:var(--surface-2); border:1px solid var(--border); padding:9px 13px; border-radius:11px;
+  font-size:12.5px; font-weight:600; color:var(--text); white-space:nowrap;
+  box-shadow:0 10px 24px -8px rgba(0,0,0,0.5);
+  animation:nodefloat 5s ease-in-out infinite;
+}
+.node .ic{width:7px; height:7px; border-radius:50%;}
+.node:nth-child(1){top:2%; left:50%; transform:translateX(-50%); animation-delay:0s;}
+.node:nth-child(2){top:22%; right:2%; animation-delay:.4s;}
+.node:nth-child(3){bottom:22%; right:6%; animation-delay:.8s;}
+.node:nth-child(4){bottom:2%; left:50%; transform:translateX(-50%); animation-delay:1.2s;}
+.node:nth-child(5){bottom:22%; left:2%; animation-delay:1.6s;}
+.node:nth-child(6){top:22%; left:2%; animation-delay:2s;}
+@keyframes nodefloat{0%,100%{transform:translateY(0) translateX(var(--tx,0));} 50%{transform:translateY(-8px) translateX(var(--tx,0));}}
+.node:nth-child(1){--tx:-50%;}
+.node:nth-child(4){--tx:-50%;}
+
+.dash-card{
+  position:absolute; z-index:5; bottom:-6px; right:-10px; width:260px;
+  background:rgba(18,23,41,0.85); border:1px solid var(--border); border-radius:16px; padding:16px;
+  backdrop-filter:blur(18px); box-shadow:0 30px 70px -20px rgba(0,0,0,0.7);
+  transform:rotateY(-10deg) rotateX(4deg);
+  transition:transform .3s var(--ease);
+}
+.hero-visual:hover .dash-card{transform:rotateY(-4deg) rotateX(2deg) scale(1.02);}
+.dash-card-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;}
+.dash-card-head strong{font-size:13px;}
+.live-pill{display:flex; align-items:center; gap:5px; font-size:10.5px; color:var(--success); font-family:var(--font-mono);}
+.live-pill .d{width:6px; height:6px; border-radius:50%; background:var(--success); box-shadow:0 0 8px var(--success); animation:pulse 1.6s infinite;}
+@keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.3;}}
+.kpi-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+.kpi{background:rgba(255,255,255,0.03); border:1px solid var(--border-soft); border-radius:10px; padding:9px 11px;}
+.kpi span{font-size:10.5px; color:var(--text-faint); display:block; margin-bottom:3px;}
+.kpi strong{font-family:var(--font-mono); font-size:16px;}
+.kpi .up{color:var(--success); font-size:10px; margin-left:5px;}
+.mini-chart{margin-top:10px; height:36px; display:flex; align-items:flex-end; gap:3px;}
+.mini-chart i{flex:1; background:linear-gradient(180deg,var(--primary-bright),var(--violet)); border-radius:3px 3px 0 0; opacity:.85;}
+
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero{padding:140px 0 60px;}
+  .hero-visual{height:400px; margin-top:20px;}
+}
+
+/* ============ TRUST ============ */
+.trust{border-top:1px solid var(--border-soft); border-bottom:1px solid var(--border-soft); background:rgba(255,255,255,0.015);}
+.trust p{text-align:center; font-size:13px; color:var(--text-faint); font-family:var(--font-mono); letter-spacing:.04em; text-transform:uppercase; margin-bottom:28px;}
+.trust-row{display:flex; justify-content:center; gap:14px; flex-wrap:wrap;}
+.trust-chip{
+  padding:10px 20px; border:1px solid var(--border); border-radius:100px; font-size:14px; color:var(--text-dim);
+  background:var(--surface); transition:.25s;
+}
+.trust-chip:hover{border-color:var(--primary); color:var(--text); transform:translateY(-2px);}
+
+/* ============ FLOW (problem -> solution) ============ */
+.flow-wrap{display:grid; grid-template-columns:1fr auto 1fr; gap:36px; align-items:center;}
+.flow-col{display:flex; flex-direction:column; gap:10px;}
+.flow-item{
+  background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 18px;
+  font-size:14px; color:var(--text-dim); display:flex; align-items:center; gap:10px;
+  animation:slideIn .6s var(--ease) backwards;
+}
+.flow-item .n{font-family:var(--font-mono); color:var(--text-faint); font-size:12px;}
+@keyframes slideIn{from{opacity:0; transform:translateX(-14px);} to{opacity:1; transform:translateX(0);}}
+.flow-arrow{display:flex; flex-direction:column; align-items:center; gap:10px; color:var(--text-faint);}
+.flow-arrow svg{width:32px; height:32px;}
+.flow-result{
+  background:linear-gradient(155deg, var(--surface-2), var(--surface));
+  border:1px solid rgba(108,79,241,0.35); border-radius:var(--radius-lg); padding:30px;
+  text-align:center; position:relative; overflow:hidden;
+}
+.flow-result::before{content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%, rgba(76,95,255,0.25), transparent 70%);}
+.flow-result h3{font-size:26px; margin-bottom:8px; position:relative;}
+.flow-result p{color:var(--text-dim); font-size:14px; position:relative;}
+@media(max-width:900px){.flow-wrap{grid-template-columns:1fr;} .flow-arrow{flex-direction:row; justify-content:center;} .flow-arrow svg{transform:rotate(90deg);}}
+
+/* ============ FEATURES ============ */
+.feat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+@media(max-width:900px){.feat-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.feat-grid{grid-template-columns:1fr;}}
+.feat-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:26px;
+  position:relative; overflow:hidden; cursor:pointer; transition:transform .35s var(--ease), border-color .35s;
+}
+.feat-card:hover{transform:translateY(-6px); border-color:rgba(108,79,241,0.4);}
+.feat-card::before{
+  content:''; position:absolute; inset:-1px; opacity:0; transition:opacity .35s;
+  background:radial-gradient(400px 200px at var(--mx,50%) var(--my,0%), rgba(76,95,255,0.18), transparent 70%);
+}
+.feat-card:hover::before{opacity:1;}
+.feat-icon{
+  width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg, rgba(76,95,255,0.18), rgba(139,92,246,0.14)); border:1px solid rgba(108,79,241,0.3);
+  margin-bottom:16px; font-size:20px;
+}
+.feat-card h4{font-size:17px; margin-bottom:8px;}
+.feat-card p{font-size:14px; color:var(--text-dim);}
+.feat-more{margin-top:14px; font-size:13px; color:var(--primary-bright); font-weight:600; display:flex; align-items:center; gap:5px;}
+
+/* ============ PRODUCT DEMO (shared component) ============ */
+.demo-shell{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,0.6);
+}
+.demo-tabs{display:flex; gap:4px; padding:14px; border-bottom:1px solid var(--border); overflow-x:auto; background:rgba(255,255,255,0.015);}
+.demo-tab{
+  padding:9px 16px; border-radius:9px; font-size:13.5px; font-weight:600; color:var(--text-dim);
+  border:1px solid transparent; white-space:nowrap; transition:.2s;
+}
+.demo-tab.active{background:linear-gradient(135deg,var(--primary),var(--violet)); color:#fff;}
+.demo-tab:not(.active):hover{background:rgba(255,255,255,0.05); color:var(--text);}
+.demo-body{display:grid; grid-template-columns:200px 1fr; min-height:400px;}
+@media(max-width:800px){.demo-body{grid-template-columns:1fr;}}
+.demo-sidebar{border-right:1px solid var(--border); padding:18px 10px; display:flex; flex-direction:column; gap:2px;}
+@media(max-width:800px){.demo-sidebar{display:none;}}
+.demo-sidebar a{padding:9px 14px; border-radius:8px; font-size:13px; color:var(--text-faint);}
+.demo-sidebar a.on{background:rgba(76,95,255,0.12); color:var(--text);}
+.demo-panel{padding:26px; display:none; animation:fadeIn .4s ease;}
+.demo-panel.active{display:block;}
+@keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+.demo-kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px;}
+@media(max-width:600px){.demo-kpis{grid-template-columns:1fr 1fr;}}
+.demo-kpi{background:var(--surface-2); border:1px solid var(--border-soft); border-radius:12px; padding:14px;}
+.demo-kpi span{font-size:11.5px; color:var(--text-faint); display:block; margin-bottom:6px;}
+.demo-kpi strong{font-family:var(--font-mono); font-size:22px;}
+.demo-chart{height:150px; display:flex; align-items:flex-end; gap:6px; background:var(--surface-2); border:1px solid var(--border-soft); border-radius:12px; padding:16px; margin-bottom:18px;}
+.demo-chart i{flex:1; border-radius:5px 5px 0 0; background:linear-gradient(180deg, var(--primary-bright), var(--violet)); animation:growUp 1s var(--ease) backwards;}
+@keyframes growUp{from{transform:scaleY(0); transform-origin:bottom;} to{transform:scaleY(1);}}
+.demo-table{width:100%; border-collapse:collapse; font-size:13.5px;}
+.demo-table th{text-align:left; color:var(--text-faint); font-weight:500; padding:8px 10px; border-bottom:1px solid var(--border); font-size:11.5px; text-transform:uppercase; letter-spacing:.04em;}
+.demo-table td{padding:10px 10px; border-bottom:1px solid var(--border-soft); color:var(--text-dim);}
+.tag{display:inline-block; padding:3px 9px; border-radius:100px; font-size:11px; font-weight:600;}
+.tag.green{background:rgba(61,220,151,0.12); color:var(--success);}
+.tag.amber{background:rgba(255,176,32,0.12); color:var(--accent);}
+.tag.blue{background:rgba(76,95,255,0.15); color:var(--primary-bright);}
+
+/* ============ PRICING ============ */
+.pricing-toggle{display:flex; align-items:center; justify-content:center; gap:14px; margin-bottom:44px;}
+.pt-label{font-size:14px; color:var(--text-dim); font-weight:500;}
+.pt-label.on{color:var(--text);}
+.switch{width:50px; height:28px; background:var(--surface-3); border:1px solid var(--border); border-radius:100px; position:relative; cursor:pointer;}
+.switch .knob{position:absolute; top:2px; left:2px; width:22px; height:22px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--violet)); transition:transform .3s var(--ease);}
+.switch.yearly .knob{transform:translateX(22px);}
+.save-badge{font-size:11.5px; background:rgba(61,220,151,0.12); color:var(--success); padding:3px 9px; border-radius:100px; font-weight:700;}
+
+.price-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+@media(max-width:900px){.price-grid{grid-template-columns:1fr; max-width:420px; margin:0 auto;}}
+.price-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:32px 28px;
+  position:relative; transition:transform .3s var(--ease), border-color .3s;
+}
+.price-card:hover{transform:translateY(-6px);}
+.price-card.pop{border-color:var(--primary); background:linear-gradient(165deg, rgba(76,95,255,0.09), var(--surface));}
+.price-badge{position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:linear-gradient(135deg,var(--primary),var(--violet)); color:#fff; font-size:11.5px; font-weight:700; padding:5px 16px; border-radius:100px; box-shadow:0 6px 18px -4px rgba(76,95,255,0.7);}
+.price-card h4{font-size:15px; color:var(--text-dim); font-weight:600; margin-bottom:14px; text-transform:uppercase; letter-spacing:.04em; font-family:var(--font-body);}
+.price-num{font-family:var(--font-display); font-size:44px; font-weight:700; margin-bottom:4px;}
+.price-num span{font-size:16px; color:var(--text-faint); font-weight:500;}
+.price-sub{font-size:13.5px; color:var(--text-faint); margin-bottom:22px;}
+.price-feats{display:flex; flex-direction:column; gap:11px; margin-bottom:26px;}
+.price-feats li{display:flex; gap:9px; align-items:flex-start; font-size:14px; color:var(--text-dim);}
+.price-feats svg{flex-shrink:0; margin-top:2px; color:var(--success);}
+.compare-toggle{text-align:center; margin-top:40px;}
+.compare-table-wrap{max-height:0; overflow:hidden; transition:max-height .5s var(--ease); margin-top:24px;}
+.compare-table-wrap.open{max-height:900px;}
+.compare-table{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);}
+.compare-table th, .compare-table td{padding:14px 18px; text-align:center; border-bottom:1px solid var(--border-soft); font-size:13.5px;}
+.compare-table th:first-child, .compare-table td:first-child{text-align:left; color:var(--text-dim);}
+.compare-table thead th{color:var(--text); font-family:var(--font-display); font-weight:600; background:rgba(255,255,255,0.02);}
+
+/* ============ SERVICES / OVERVIEW CARDS ============ */
+.svc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+@media(max-width:900px){.svc-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.svc-grid{grid-template-columns:1fr;}}
+.svc-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:26px; transition:.3s;}
+.svc-card:hover{border-color:rgba(108,79,241,.4); transform:translateY(-4px);}
+.svc-card .num{font-family:var(--font-mono); color:var(--text-faint); font-size:12px; margin-bottom:10px; display:block;}
+.svc-card h4{font-size:18px; margin-bottom:10px;}
+.svc-card p{font-size:14px; color:var(--text-dim); margin-bottom:16px;}
+.svc-list{display:flex; flex-direction:column; gap:8px; margin-bottom:16px;}
+.svc-list li{font-size:13px; color:var(--text-dim); display:flex; gap:8px; align-items:center;}
+.svc-list li::before{content:''; width:4px; height:4px; border-radius:50%; background:var(--primary-bright); flex-shrink:0;}
+.svc-cta{font-size:13.5px; font-weight:600; color:var(--primary-bright);}
+
+/* generic content cards */
+.info-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+@media(max-width:800px){.info-grid{grid-template-columns:1fr;}}
+.info-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:26px;}
+.info-card h4{font-size:17px; margin-bottom:8px;}
+.info-card p{font-size:14px; color:var(--text-dim);}
+
+/* ============ CTA BAND ============ */
+.cta-band{
+  background:linear-gradient(120deg, var(--primary), var(--violet) 130%);
+  border-radius:var(--radius-lg); padding:60px 40px; text-align:center; position:relative; overflow:hidden;
+}
+.cta-band::before{content:''; position:absolute; inset:0; background-image:radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px); background-size:22px 22px; opacity:.4;}
+.cta-band h2{font-size:clamp(24px,4vw,36px); color:#fff; margin-bottom:10px; position:relative;}
+.cta-band p{color:rgba(255,255,255,0.85); margin-bottom:26px; position:relative;}
+.cta-band .btn-ghost{background:#fff; color:var(--primary); border:none; position:relative;}
+.cta-band .btn-ghost:hover{background:#f0f1ff;}
+
+/* ============ LEGAL PAGES ============ */
+.legal-layout{display:grid; grid-template-columns:260px 1fr; gap:50px; align-items:start;}
+@media(max-width:900px){.legal-layout{grid-template-columns:1fr;}}
+.legal-toc{position:sticky; top:100px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px;}
+.legal-toc .lt-label{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-faint); margin-bottom:12px; font-family:var(--font-mono);}
+.legal-toc a{display:block; padding:7px 10px; border-radius:8px; font-size:13.5px; color:var(--text-dim); border-left:2px solid transparent;}
+.legal-toc a:hover{color:var(--text);}
+.legal-toc a.on{color:var(--text); background:rgba(76,95,255,0.1); border-left-color:var(--primary);}
+.legal-toc .lt-print{margin-top:14px; padding-top:14px; border-top:1px solid var(--border-soft);}
+.legal-content h1{font-size:32px; margin-bottom:6px;}
+.legal-updated{color:var(--text-faint); font-size:13px; font-family:var(--font-mono); margin-bottom:30px;}
+.legal-content .intro{color:var(--text-dim); margin-bottom:34px; font-size:15px;}
+.legal-sec{margin-bottom:34px; scroll-margin-top:100px;}
+.legal-sec h2{font-size:20px; margin-bottom:12px; display:flex; align-items:center; gap:10px;}
+.legal-sec h2 .snum{font-family:var(--font-mono); color:var(--primary-bright); font-size:15px;}
+.legal-sec p{color:var(--text-dim); font-size:14.5px; margin-bottom:12px;}
+.legal-sec ul{padding-left:0; display:flex; flex-direction:column; gap:8px; margin:12px 0;}
+.legal-sec ul li{color:var(--text-dim); font-size:14.5px; padding-left:20px; position:relative;}
+.legal-sec ul li::before{content:'—'; position:absolute; left:0; color:var(--text-faint);}
+.legal-sec a.link{color:var(--primary-bright); text-decoration:underline;}
+.legal-note{
+  background:rgba(255,176,32,0.06); border:1px solid rgba(255,176,32,0.25); border-radius:12px; padding:16px 18px;
+  font-size:13.5px; color:var(--accent); margin-bottom:30px; display:flex; gap:10px;
+}
+@media print{ header,.mobile-menu,footer,.legal-toc,.no-print{display:none !important;} .page{display:block !important;} body{background:#fff; color:#000;} }
+
+/* ============ AUTH ============ */
+.auth-wrap{min-height:calc(100vh - 80px); display:flex; align-items:center; justify-content:center; padding:140px 20px 80px;}
+.auth-card{width:100%; max-width:420px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:38px 34px; box-shadow:0 40px 90px -30px rgba(0,0,0,0.6);}
+.auth-card h2{font-size:26px; margin-bottom:6px;}
+.auth-card > p{color:var(--text-dim); font-size:14px; margin-bottom:28px;}
+.field{margin-bottom:18px;}
+.field label{display:block; font-size:13px; font-weight:600; margin-bottom:7px; color:var(--text-dim);}
+.field input{
+  width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border); background:var(--surface-2);
+  color:var(--text); font-size:14.5px; font-family:inherit; transition:border-color .2s, background .2s;
+}
+.field input:focus{border-color:var(--primary); background:rgba(76,95,255,0.05);}
+.field input.err{border-color:var(--danger);}
+.field .errmsg{font-size:12.5px; color:var(--danger); margin-top:6px; display:none;}
+.field.invalid .errmsg{display:block;}
+.field-row{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; font-size:13px;}
+.check-row{display:flex; align-items:center; gap:8px; color:var(--text-dim);}
+.check-row input{width:15px; height:15px; accent-color:var(--primary);}
+.auth-alt{text-align:center; margin-top:22px; font-size:13.5px; color:var(--text-dim);}
+.auth-alt a{color:var(--primary-bright); font-weight:600;}
+.form-success{display:none; text-align:center; padding:20px 0;}
+.form-success.show{display:block;}
+.form-success .ic{width:52px; height:52px; border-radius:50%; background:rgba(61,220,151,0.14); color:var(--success); display:flex; align-items:center; justify-content:center; margin:0 auto 16px;}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--border-soft); padding:64px 0 30px; background:var(--bg-alt);}
+.foot-grid{display:grid; grid-template-columns:1.4fr repeat(4,1fr); gap:30px; margin-bottom:50px;}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr;}}
+.foot-brand p{color:var(--text-faint); font-size:13.5px; margin-top:12px; max-width:260px;}
+.foot-col h5{font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-faint); margin-bottom:14px; font-family:var(--font-mono);}
+.foot-col a{display:block; padding:6px 0; font-size:14px; color:var(--text-dim);}
+.foot-col a:hover{color:var(--text);}
+.foot-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:24px; border-top:1px solid var(--border-soft); font-size:13px; color:var(--text-faint); flex-wrap:wrap; gap:12px;}
+
+/* toast */
+.toast{position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--surface-3); border:1px solid var(--border); padding:13px 22px; border-radius:12px; font-size:14px; z-index:400; opacity:0; transition:.35s var(--ease); box-shadow:0 20px 50px -12px rgba(0,0,0,0.6); display:flex; align-items:center; gap:10px;}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+.toast .ic{color:var(--success);}
+
+.reveal{opacity:0; transform:translateY(24px); transition:opacity .7s var(--ease), transform .7s var(--ease);}
+.reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="container nav-wrap">
+    <a href="#/" class="brand" data-nav="home">
+      <span class="brand-mark">SE</span> SocialEaz
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/about" data-nav="about">About</a>
+      <a href="#/services" data-nav="services">Services</a>
+      <a href="#/product" data-nav="product">Product</a>
+      <a href="#/pricing" data-nav="pricing">Pricing</a>
+      <a href="#/terms" data-nav="terms">Terms</a>
+      <a href="#/privacy" data-nav="privacy">Privacy</a>
+    </nav>
+    <div class="nav-right">
+      <button class="lang-select" id="langBtn" type="button">🌐 EN</button>
+      <a href="#/login" class="btn btn-ghost btn-sm" data-nav="login">Login</a>
+      <a href="#/register" class="btn btn-primary btn-sm" data-nav="register">Register</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#/" data-nav="home">Home</a>
+  <a href="#/about" data-nav="about">About</a>
+  <a href="#/services" data-nav="services">Services</a>
+  <a href="#/product" data-nav="product">Product</a>
+  <a href="#/pricing" data-nav="pricing">Pricing</a>
+  <a href="#/terms" data-nav="terms">Terms</a>
+  <a href="#/privacy" data-nav="privacy">Privacy</a>
+  <div class="mm-actions">
+    <a href="#/login" class="btn btn-ghost btn-block" data-nav="login">Login</a>
+    <a href="#/register" class="btn btn-primary btn-block" data-nav="register">Register</a>
+  </div>
+</div>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section id="page-home" class="page active" style="padding-top:0;">
+
+  <div class="hero container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> New SaaS Marketplace Platform</span>
+        <h1>Grow your business <span class="grad">with SocialEaz</span></h1>
+        <p class="lead">One workspace for advertising, CRM, marketplace operations and analytics — built so every part of running a digital business works together instead of against each other.</p>
+        <div class="hero-ctas">
+          <a href="#/register" class="btn btn-primary" data-nav="register">Get Started Free</a>
+          <a href="#/product" class="btn btn-ghost" data-nav="product">Explore Platform</a>
+          <a href="#/pricing" class="btn btn-dark" data-nav="pricing">View Pricing</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>6</strong><span>Core modules</span></div>
+          <div><strong>1</strong><span>Unified workspace</span></div>
+          <div><strong>&lt;5min</strong><span>To get started</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" id="heroVisual">
+        <div class="orbit-wrap">
+          <div class="orbit-ring r1"></div>
+          <div class="orbit-ring r2"></div>
+          <div class="node" style="--c:#4c5fff"><span class="ic" style="background:#4c5fff"></span>Ads</div>
+          <div class="node"><span class="ic" style="background:#8b5cf6"></span>CRM</div>
+          <div class="node"><span class="ic" style="background:#ffb020"></span>Analytics</div>
+          <div class="node"><span class="ic" style="background:#3ddc97"></span>Marketplace</div>
+          <div class="node"><span class="ic" style="background:#4c5fff"></span>Wallet</div>
+          <div class="node"><span class="ic" style="background:#8b5cf6"></span>Team</div>
+          <div class="orbit-core">SOCIAL<br>EAZ</div>
+        </div>
+        <div class="dash-card" id="dashCard">
+          <div class="dash-card-head">
+            <strong>Dashboard</strong>
+            <span class="live-pill"><span class="d"></span>LIVE</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi"><span>Ads</span><strong data-count="128">0</strong></div>
+            <div class="kpi"><span>Leads</span><strong data-count="54">0</strong></div>
+            <div class="kpi"><span>Revenue</span><strong>$<span data-count="12">0</span>K</strong></div>
+            <div class="kpi"><span>Users</span><strong><span data-count="1.2" data-decimal="1">0</span>K</strong></div>
+          </div>
+          <div class="mini-chart">
+            <i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:75%"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust">
+    <div class="container">
+      <p>Built for modern businesses</p>
+      <div class="trust-row">
+        <span class="trust-chip">Startups</span>
+        <span class="trust-chip">Agencies</span>
+        <span class="trust-chip">Marketing Teams</span>
+        <span class="trust-chip">E-commerce Brands</span>
+        <span class="trust-chip">Growing Businesses</span>
+        <span class="trust-chip">Enterprise Teams</span>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="section-head center reveal">
+        <h2>Your business tools should work together.</h2>
+        <p>Most teams stitch together five or six disconnected apps just to run one business. SocialEaz replaces the stitching.</p>
+      </div>
+      <div class="flow-wrap reveal">
+        <div class="flow-col">
+          <div class="flow-item" style="animation-delay:.05s"><span class="n">01</span> Ads</div>
+          <div class="flow-item" style="animation-delay:.1s"><span class="n">02</span> Leads</div>
+          <div class="flow-item" style="animation-delay:.15s"><span class="n">03</span> CRM</div>
+          <div class="flow-item" style="animation-delay:.2s"><span class="n">04</span> Analytics</div>
+          <div class="flow-item" style="animation-delay:.25s"><span class="n">05</span> Payments</div>
+        </div>
+        <div class="flow-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span style="font-size:12px; font-family:var(--font-mono);">unify</span>
+        </div>
+        <div class="flow-result">
+          <h3>SocialEaz</h3>
+          <p>One unified platform. Every module talks to every other module — automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Everything you need to run your marketplace</h2>
+        <p>Built for scalability, speed, and modern business workflows.</p>
+      </div>
+      <div class="feat-grid reveal" id="featGrid">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head center reveal">
+        <h2>See SocialEaz in action</h2>
+        <p>Switch modules below — this is the same interactive workspace your team will use every day.</p>
+      </div>
+      <div class="reveal" id="homeDemoMount"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2>Start building your marketplace today</h2>
+        <p>Join SocialEaz and scale your business like never before.</p>
+        <a href="#/register" class="btn btn-ghost" data-nav="register">Get Started Free</a>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="page-about" class="page">
+  <div class="container" style="padding-top:150px;">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> About Us</span>
+      <h2 style="font-size:clamp(30px,4.5vw,46px);">About SocialEaz</h2>
+      <p style="max-width:720px;">SocialEaz is a modern SaaS marketplace platform designed to help businesses manage advertising, customers, marketplace operations and growth from one unified environment.</p>
+    </div>
+    <div class="info-grid reveal">
+      <div class="info-card"><h4>Our Mission</h4><p>Empower digital commerce globally — give businesses of any size the tools that used to be reserved for enterprise budgets.</p></div>
+      <div class="info-card"><h4>Our Vision</h4><p>Build the next-generation marketplace ecosystem, where advertising, sales and operations run on a single connected layer.</p></div>
+      <div class="info-card"><h4>Our Values</h4><p>Trust, speed and innovation — in that order. We ship fast, but never at the cost of your data or your customers' trust.</p></div>
+    </div>
+  </div>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Built for modern digital marketplaces</h2>
+        <p>SocialEaz combines marketplace, CRM, analytics and automation tools into one unified SaaS system — designed for scalability and ease of use.</p>
+      </div>
+      <div class="info-grid reveal">
+        <div class="info-card"><h4>Multi-user roles</h4><p>Granular, role-based access so every teammate sees exactly what they need.</p></div>
+        <div class="info-card"><h4>Scalable architecture</h4><p>Built on a modular foundation designed to grow with transaction volume and team size.</p></div>
+        <div class="info-card"><h4>Real-time management</h4><p>Marketplace listings, leads and campaigns update live across the workspace.</p></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="page-services" class="page">
+  <div class="container" style="padding-top:150px;">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> Services</span>
+      <h2 style="font-size:clamp(30px,4.5vw,46px);">Our Services</h2>
+      <p style="max-width:640px;">Six connected services, one workspace. Pick what you need today — everything else is ready when you are.</p>
+    </div>
+    <div class="svc-grid reveal" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- ============ PRODUCT ============ -->
+<section id="page-product" class="page">
+  <div class="container" style="padding-top:150px;">
+    <div class="section-head center reveal">
+      <span class="eyebrow"><span class="dot"></span> Product</span>
+      <h2 style="font-size:clamp(30px,4.5vw,46px);">One platform. Multiple business workflows.</h2>
+      <p>Click through the modules below — this is a live preview of the actual SocialEaz workspace, using demo data.</p>
+    </div>
+    <div class="reveal" id="productDemoMount"></div>
+  </div>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head reveal"><h2>Product overview</h2><p>SocialEaz is not just a marketplace — it's a full business platform.</p></div>
+      <div class="info-grid reveal">
+        <div class="info-card"><h4>Ads Module</h4><p>Create, manage and promote ads across your marketplace listings.</p></div>
+        <div class="info-card"><h4>CRM</h4><p>Track leads, buyers and conversations from one shared workspace.</p></div>
+        <div class="info-card"><h4>Analytics</h4><p>Understand performance, revenue and growth through real-time reporting.</p></div>
+        <div class="info-card"><h4>Admin Panel</h4><p>Full control over users, ads, permissions and system settings.</p></div>
+        <div class="info-card"><h4>Wallet</h4><p>Manage secure payments, transactions and withdrawals in one place.</p></div>
+        <div class="info-card"><h4>Team Management</h4><p>Control roles, permissions and collaborative workflows for every teammate.</p></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="page-pricing" class="page">
+  <div class="container" style="padding-top:150px;">
+    <div class="section-head center reveal">
+      <span class="eyebrow"><span class="dot"></span> Pricing</span>
+      <h2 style="font-size:clamp(30px,4.5vw,46px);">Simple, transparent pricing</h2>
+      <p>Choose a plan that fits your business. Upgrade or downgrade any time.</p>
+    </div>
+
+    <div class="pricing-toggle reveal">
+      <span class="pt-label on" id="ptMonthly">Monthly</span>
+      <div class="switch" id="pricingSwitch" role="switch" aria-checked="false" tabindex="0" aria-label="Toggle yearly billing"><div class="knob"></div></div>
+      <span class="pt-label" id="ptYearly">Yearly</span>
+    </div>
+
+    <div class="price-grid reveal">
+      <div class="price-card">
+        <h4>Free</h4>
+        <div class="price-num">$0</div>
+        <div class="price-sub">Basic marketplace access</div>
+        <ul class="price-feats">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Basic ad posting</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> 1 marketplace listing set</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Community support</li>
+        </ul>
+        <a href="#/register" class="btn btn-dark btn-block" data-nav="register">Start Free</a>
+      </div>
+
+      <div class="price-card pop">
+        <div class="price-badge">Most Popular</div>
+        <h4>Pro</h4>
+        <div class="price-num"><span class="price-amount" data-monthly="19" data-yearly="15">$19</span><span>/mo</span></div>
+        <div class="price-sub">CRM + Ads Boost + Analytics</div>
+        <ul class="price-feats">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Everything in Free</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Full CRM & lead tracking</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Ads boost & promotion</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Growth analytics</li>
+        </ul>
+        <a href="#/register" class="btn btn-primary btn-block" data-nav="register">Upgrade</a>
+      </div>
+
+      <div class="price-card">
+        <h4>Enterprise</h4>
+        <div class="price-num"><span class="price-amount" data-monthly="49" data-yearly="39">$49</span><span>/mo</span></div>
+        <div class="price-sub">Full platform access</div>
+        <ul class="price-feats">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Everything in Pro</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Wallet & transactions</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Team management</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Priority support</li>
+        </ul>
+        <a href="#/register" class="btn btn-dark btn-block" data-nav="register">Contact Sales</a>
+      </div>
+    </div>
+
+    <div class="compare-toggle reveal">
+      <button class="btn btn-ghost btn-sm" id="compareBtn" type="button">Compare Plans ▾</button>
+    </div>
+    <div class="compare-table-wrap" id="compareWrap">
+      <table class="compare-table">
+        <thead><tr><th>Feature</th><th>Free</th><th>Pro</th><th>Enterprise</th></tr></thead>
+        <tbody>
+          <tr><td>Marketplace listings</td><td>Basic</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><td>CRM</td><td>—</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Ads boost</td><td>—</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Analytics</td><td>—</td><td>Standard</td><td>Advanced</td></tr>
+          <tr><td>Wallet & payments</td><td>—</td><td>—</td><td>✓</td></tr>
+          <tr><td>Team seats</td><td>1</td><td>3</td><td>Unlimited</td></tr>
+          <tr><td>Support</td><td>Community</td><td>Email</td><td>Priority</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2>Start building your marketplace today</h2>
+        <p>Join SocialEaz and scale your business like never before.</p>
+        <a href="#/register" class="btn btn-ghost" data-nav="register">Get Started Free</a>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ TERMS ============ -->
+<section id="page-terms" class="page">
+  <div class="container" style="padding-top:150px;">
+    <div class="legal-layout">
+      <aside class="legal-toc no-print">
+        <div class="lt-label">On this page</div>
+        <a href="#t-1" class="toc-link" data-target="t-1">1. The Service</a>
+        <a href="#t-2" class="toc-link" data-target="t-2">2. Accounts</a>
+        <a href="#t-3" class="toc-link" data-target="t-3">3. Connected Platforms</a>
+        <a href="#t-4" class="toc-link" data-target="t-4">4. Subscriptions & Billing</a>
+        <a href="#t-5" class="toc-link" data-target="t-5">5. Acceptable Use</a>
+        <a href="#t-6" class="toc-link" data-target="t-6">6. Your Content</a>
+        <a href="#t-7" class="toc-link" data-target="t-7">7. Availability & Changes</a>
+        <a href="#t-8" class="toc-link" data-target="t-8">8. Termination</a>
+        <a href="#t-9" class="toc-link" data-target="t-9">9. Disclaimer & Liability</a>
+        <a href="#t-10" class="toc-link" data-target="t-10">10. Changes to Terms</a>
+        <a href="#t-11" class="toc-link" data-target="t-11">11. Contact</a>
+        <div class="lt-print"><button class="btn btn-ghost btn-sm btn-block" onclick="window.print()">Print / Save PDF</button></div>
+      </aside>
+      <div class="legal-content">
+        <h1>Terms & Conditions</h1>
+        <div class="legal-updated">Last updated: August 1, 2026</div>
+        <p class="intro">These Terms & Conditions ("Terms") govern your access to and use of SocialEaz (the "Service"), operated by us ("we", "us", "our"). By creating an account or otherwise using the Service, you agree to be bound by these Terms. If you do not agree, please do not use the Service.</p>
+
+        <div class="legal-sec" id="t-1"><h2><span class="snum">01</span> The Service</h2><p>SocialEaz lets you manage social media advertising, posts, comments, and direct-message conversations across connected third-party platforms (including but not limited to Facebook, Instagram, WhatsApp, TikTok, Google, YouTube, Snapchat, X, LinkedIn, Telegram, Discord, Slack, Microsoft Teams, Google Chat, Matrix, LINE, and Zalo) from a single dashboard.</p></div>
+
+        <div class="legal-sec" id="t-2"><h2><span class="snum">02</span> Accounts</h2><p>You must provide accurate, current information when creating an account and keep your login credentials confidential. You are responsible for all activity that happens under your account. Notify us immediately if you suspect unauthorized access.</p></div>
+
+        <div class="legal-sec" id="t-3"><h2><span class="snum">03</span> Connected Third-Party Platforms</h2><p>When you connect a third-party account (for example, via Facebook Login, Google OAuth, or a bot/API token you provide), you authorize us to access and act on that account on your behalf strictly to provide the Service — for example, publishing posts you create, sending replies you write, and retrieving messages/comments so they appear in your inbox. You are responsible for complying with each connected platform's own terms of service and API policies. We are not responsible for actions taken by a third-party platform against your account there (such as a suspension), and we may lose the ability to provide part of the Service if a platform changes or revokes API access.</p></div>
+
+        <div class="legal-sec" id="t-4"><h2><span class="snum">04</span> Subscriptions & Billing</h2><p>Certain features require a paid subscription. Subscription fees are billed in advance on a recurring basis until cancelled. Except where required by law, fees are non-refundable. We may change subscription pricing with reasonable advance notice; continued use of the Service after a price change takes effect constitutes acceptance of the new price.</p></div>
+
+        <div class="legal-sec" id="t-5"><h2><span class="snum">05</span> Acceptable Use</h2><p>You agree not to use the Service to:</p>
+          <ul>
+            <li>Send spam, unsolicited bulk messages, or content that violates a connected platform's own policies</li>
+            <li>Upload or transmit content that is unlawful, defamatory, or infringes someone else's intellectual property or privacy rights</li>
+            <li>Attempt to gain unauthorized access to the Service, other accounts, or connected platform accounts</li>
+            <li>Reverse-engineer, resell, or use the Service to build a competing product without our written consent</li>
+          </ul>
+          <p>We may suspend or terminate accounts that violate this section, with or without notice.</p>
+        </div>
+
+        <div class="legal-sec" id="t-6"><h2><span class="snum">06</span> Your Content</h2><p>You retain ownership of the content you create, upload, or send through the Service (posts, replies, media, etc). You grant us a limited license to store, process, and transmit that content solely as necessary to operate the Service — for example, publishing a scheduled post to the platform you selected, or delivering a reply through the correct messaging channel.</p></div>
+
+        <div class="legal-sec" id="t-7"><h2><span class="snum">07</span> Availability & Changes</h2><p>We aim to keep the Service available and reliable but do not guarantee uninterrupted access — third-party platform outages, maintenance, or API changes outside our control can affect availability. We may add, change, or remove features at any time.</p></div>
+
+        <div class="legal-sec" id="t-8"><h2><span class="snum">08</span> Termination</h2><p>You may stop using the Service and close your account at any time. We may suspend or terminate your access if you violate these Terms, fail to pay applicable fees, or if required by law. Upon termination, your right to use the Service ends immediately; some data may be retained as described in our <a href="#/privacy" class="link" data-nav="privacy">Privacy Policy</a>.</p></div>
+
+        <div class="legal-sec" id="t-9"><h2><span class="snum">09</span> Disclaimer & Limitation of Liability</h2><p>The Service is provided "as is" and "as available" without warranties of any kind, express or implied. To the maximum extent permitted by law, we are not liable for indirect, incidental, or consequential damages, or for any loss of data, revenue, or business arising from your use of the Service or from a connected third-party platform's actions.</p></div>
+
+        <div class="legal-sec" id="t-10"><h2><span class="snum">10</span> Changes to These Terms</h2><p>We may update these Terms from time to time. Material changes will be communicated by posting an updated version on this page with a new "Last updated" date. Continued use of the Service after changes take effect constitutes acceptance of the revised Terms.</p></div>
+
+        <div class="legal-sec" id="t-11"><h2><span class="snum">11</span> Contact</h2><p>Questions about these Terms can be sent to <a href="mailto:hello@example.com" class="link">hello@example.com</a>.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIVACY ============ -->
+<section id="page-privacy" class="page">
+  <div class="container" style="padding-top:150px;">
+    <div class="legal-layout">
+      <aside class="legal-toc no-print">
+        <div class="lt-label">On this page</div>
+        <a href="#p-1" class="toc-link" data-target="p-1">1. Information We Collect</a>
+        <a href="#p-2" class="toc-link" data-target="p-2">2. Connected Platform Data</a>
+        <a href="#p-3" class="toc-link" data-target="p-3">3. How We Use Information</a>
+        <a href="#p-4" class="toc-link" data-target="p-4">4. Sharing of Information</a>
+        <a href="#p-5" class="toc-link" data-target="p-5">5. Data Retention</a>
+        <a href="#p-6" class="toc-link" data-target="p-6">6. Your Choices</a>
+        <a href="#p-7" class="toc-link" data-target="p-7">7. Security</a>
+        <a href="#p-8" class="toc-link" data-target="p-8">8. Changes to This Policy</a>
+        <a href="#p-9" class="toc-link" data-target="p-9">9. Contact</a>
+        <div class="lt-print"><button class="btn btn-ghost btn-sm btn-block" onclick="window.print()">Print / Save PDF</button></div>
+      </aside>
+      <div class="legal-content">
+        <h1>Privacy Policy</h1>
+        <div class="legal-updated">Last updated: August 1, 2026</div>
+        <div class="legal-note">⚠ Draft policy — structured to match the connected-platform model described in our Terms & Conditions. Please have legal counsel review before this is published live.</div>
+        <p class="intro">This Privacy Policy explains what information SocialEaz collects, why, and how it's handled when you use the Service.</p>
+
+        <div class="legal-sec" id="p-1"><h2><span class="snum">01</span> Information We Collect</h2><p>We collect information you provide directly (name, email, account details, billing information) and information generated by your use of the Service (marketplace listings, ad campaigns, CRM entries, messages sent through the platform).</p></div>
+
+        <div class="legal-sec" id="p-2"><h2><span class="snum">02</span> Connected Platform Data</h2><p>As described in Section 3 of our Terms, when you connect a third-party account we access only what's needed to publish, reply, and retrieve conversations on your behalf. We do not sell this data, and we do not use it to train models without your explicit consent.</p></div>
+
+        <div class="legal-sec" id="p-3"><h2><span class="snum">03</span> How We Use Information</h2><p>We use collected information to operate and improve the Service, process payments, provide support, and communicate important account or security updates.</p></div>
+
+        <div class="legal-sec" id="p-4"><h2><span class="snum">04</span> Sharing of Information</h2><p>We share information with connected third-party platforms only as required to deliver the Service (e.g. publishing a post), with payment processors to handle billing, and with service providers under confidentiality obligations. We do not sell personal information.</p></div>
+
+        <div class="legal-sec" id="p-5"><h2><span class="snum">05</span> Data Retention</h2><p>We retain account and content data for as long as your account is active, and for a limited period after closure as needed for legal, security, or billing purposes.</p></div>
+
+        <div class="legal-sec" id="p-6"><h2><span class="snum">06</span> Your Choices</h2><p>You can access, update, or delete your account information from your dashboard, disconnect any connected platform at any time, and request a copy or deletion of your data by contacting us.</p></div>
+
+        <div class="legal-sec" id="p-7"><h2><span class="snum">07</span> Security</h2><p>We use industry-standard technical and organizational measures to protect your information. No method of transmission or storage is 100% secure, and we encourage strong, unique passwords on your account.</p></div>
+
+        <div class="legal-sec" id="p-8"><h2><span class="snum">08</span> Changes to This Policy</h2><p>We may update this Policy from time to time. Material changes will be communicated by posting an updated version here with a new "Last updated" date.</p></div>
+
+        <div class="legal-sec" id="p-9"><h2><span class="snum">09</span> Contact</h2><p>Questions about this Policy can be sent to <a href="mailto:hello@example.com" class="link">hello@example.com</a>.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOGIN ============ -->
+<section id="page-login" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div id="loginForm">
+        <h2>Welcome back</h2>
+        <p>Log in to your SocialEaz workspace.</p>
+        <form id="loginFormEl" novalidate>
+          <div class="field" id="loginEmailField">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="you@company.com" autocomplete="email">
+            <div class="errmsg">Enter a valid email address.</div>
+          </div>
+          <div class="field" id="loginPassField">
+            <label for="loginPass">Password</label>
+            <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password">
+            <div class="errmsg">Password is required.</div>
+          </div>
+          <div class="field-row">
+            <label class="check-row"><input type="checkbox"> Remember me</label>
+            <a href="#" style="color:var(--primary-bright); font-weight:600;">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+      </div>
+      <div class="form-success" id="loginSuccess">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h2>You're in (demo mode)</h2>
+        <p style="color:var(--text-dim); font-size:14px; margin-top:6px;">This is a front-end preview — no account system is connected yet.</p>
+      </div>
+      <div class="auth-alt">Don't have an account? <a href="#/register" data-nav="register">Register</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REGISTER ============ -->
+<section id="page-register" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div id="registerForm">
+        <h2>Create your account</h2>
+        <p>Start free — no credit card required.</p>
+        <form id="registerFormEl" novalidate>
+          <div class="field" id="regNameField">
+            <label for="regName">Name</label>
+            <input type="text" id="regName" placeholder="Your full name" autocomplete="name">
+            <div class="errmsg">Please enter your name.</div>
+          </div>
+          <div class="field" id="regEmailField">
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" placeholder="you@company.com" autocomplete="email">
+            <div class="errmsg">Enter a valid email address.</div>
+          </div>
+          <div class="field" id="regPassField">
+            <label for="regPass">Password</label>
+            <input type="password" id="regPass" placeholder="At least 8 characters" autocomplete="new-password">
+            <div class="errmsg">Password must be at least 8 characters.</div>
+          </div>
+          <div class="field" id="regConfirmField">
+            <label for="regConfirm">Confirm Password</label>
+            <input type="password" id="regConfirm" placeholder="Re-enter password" autocomplete="new-password">
+            <div class="errmsg">Passwords don't match.</div>
+          </div>
+          <div class="field-row" id="regTermsField">
+            <label class="check-row"><input type="checkbox" id="regTerms"> I agree to the <a href="#/terms" data-nav="terms" style="color:var(--primary-bright); font-weight:600;">Terms</a> & <a href="#/privacy" data-nav="privacy" style="color:var(--primary-bright); font-weight:600;">Privacy Policy</a></label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+      </div>
+      <div class="form-success" id="registerSuccess">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h2>Account created (demo mode)</h2>
+        <p style="color:var(--text-dim); font-size:14px; margin-top:6px;">This is a front-end preview — no account system is connected yet.</p>
+      </div>
+      <div class="auth-alt">Already have an account? <a href="#/login" data-nav="login">Login</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand"><span class="brand-mark">SE</span> SocialEaz</div>
+        <p>The operating system for modern digital business — ads, CRM, marketplace and analytics, unified.</p>
+      </div>
+      <div class="foot-col"><h5>Product</h5>
+        <a href="#/product" data-nav="product">Product</a>
+        <a href="#/pricing" data-nav="pricing">Pricing</a>
+        <a href="#/" data-nav="home">Home</a>
+      </div>
+      <div class="foot-col"><h5>Company</h5>
+        <a href="#/about" data-nav="about">About</a>
+        <a href="#/services" data-nav="services">Services</a>
+      </div>
+      <div class="foot-col"><h5>Legal</h5>
+        <a href="#/terms" data-nav="terms">Terms & Conditions</a>
+        <a href="#/privacy" data-nav="privacy">Privacy Policy</a>
+      </div>
+      <div class="foot-col"><h5>Account</h5>
+        <a href="#/login" data-nav="login">Login</a>
+        <a href="#/register" data-nav="register">Register</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 SocialEaz. All rights reserved.</span>
+      <span>Built for scalability, speed and modern business workflows.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><span class="ic">●</span><span id="toastMsg"></span></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- DATA ---------- */
+  var FEATURES = [
+    {icon:'📣', title:'Ads Engine', desc:'Create, manage and boost marketplace advertising from one campaign hub.'},
+    {icon:'🗂️', title:'CRM System', desc:'Track leads, buyers and conversations from one shared workspace.'},
+    {icon:'📊', title:'Analytics', desc:'Understand performance, revenue and growth through actionable insights.'},
+    {icon:'💳', title:'Wallet System', desc:'Manage payments, transactions and financial activity securely.'},
+    {icon:'⭐', title:'Subscription Plans', desc:'Create and manage scalable subscription experiences for your customers.'},
+    {icon:'👥', title:'Team Management', desc:'Control roles, permissions and collaborative workflows for every teammate.'}
+  ];
+
+  var SERVICES = [
+    {title:'Marketplace Ads', desc:'Create, manage and promote ads with a streamlined advertising workflow.', feats:['Campaign builder','Boost & scheduling','Multi-listing support']},
+    {title:'CRM System', desc:'Organize leads, customers and conversations in one centralized workspace.', feats:['Pipeline view','Contact history','Notes & tags']},
+    {title:'Boost & Promotion', desc:'Increase visibility and reach with powerful promotion tools.', feats:['Featured placement','Reach scheduling','Performance tracking']},
+    {title:'Wallet System', desc:'Manage secure payments, transactions and withdrawals.', feats:['Transaction history','Secure withdrawals','Balance overview']},
+    {title:'Subscriptions', desc:'Offer scalable plans and premium access to your customers.', feats:['Plan builder','Recurring billing','Upgrade flows']},
+    {title:'Chat System', desc:'Enable direct communication between buyers and sellers.', feats:['Real-time inbox','Read receipts','Shared context']}
+  ];
+
+  var DEMO_TABS = [
+    {key:'overview', label:'Overview', kpis:[['Ads','128','+12%'],['Leads','54','+8%'],['Revenue','$12K','+21%'],['Users','1.2K','+5%']], bars:[40,65,50,80,60,95,75]},
+    {key:'ads', label:'Ads', kpis:[['Active Ads','42','+6%'],['Impressions','38.4K','+18%'],['Clicks','2.1K','+9%'],['CTR','5.4%','+1.2%']], bars:[55,70,45,90,65,80,60],
+      table:{head:['Campaign','Status','Spend','Leads'], rows:[['CCNA Enrollment Boost','<span class="tag green">Active</span>','$120','18'],['Marketplace Listing Push','<span class="tag amber">Scheduled</span>','$0','—'],['Retargeting — Warm Leads','<span class="tag green">Active</span>','$85','11']]}},
+    {key:'crm', label:'CRM', kpis:[['Total Leads','312','+14%'],['Open Deals','48','+3%'],['Conversion','17.8%','+2.1%'],['Avg. Response','9m','-2m']], bars:[30,55,40,70,50,85,65],
+      table:{head:['Contact','Stage','Source','Owner'], rows:[['Ayesha K.','<span class="tag blue">Negotiation</span>','WhatsApp','You'],['Bilal R.','<span class="tag amber">New Lead</span>','Facebook Ads','You'],['Sana T.','<span class="tag green">Won</span>','Marketplace','You']]}},
+    {key:'analytics', label:'Analytics', kpis:[['Revenue','$12.4K','+21%'],['Growth Rate','8.6%','+1.4%'],['Retention','91%','+3%'],['ARPU','$38','+4%']], bars:[45,60,55,75,70,90,85]},
+    {key:'transactions', label:'Transactions', kpis:[['Balance','$4,280','—'],['Pending','$620','—'],['Withdrawn','$9,140','—'],['Fees','$112','—']], bars:[50,40,65,55,80,60,70],
+      table:{head:['ID','Type','Amount','Status'], rows:[['TX-1042','Payout','$620','<span class="tag amber">Pending</span>'],['TX-1041','Sale','$210','<span class="tag green">Completed</span>'],['TX-1040','Withdrawal','$500','<span class="tag green">Completed</span>']]}}
+  ];
+
+  var SIDEBAR_ITEMS = ['Dashboard','Layouts','Marketing Tools','Email','Chat','Calendar','Kanban','Account Settings'];
+
+  /* ---------- helpers ---------- */
+  function $(s,ctx){return (ctx||document).querySelector(s);}
+  function $all(s,ctx){return Array.prototype.slice.call((ctx||document).querySelectorAll(s));}
+  function el(tag, cls, html){var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+
+  /* ---------- ROUTER ---------- */
+  var routes = ['home','about','services','product','pricing','terms','privacy','login','register'];
+  function currentRoute(){
+    var h = location.hash.replace('#/','').replace('#','').split('?')[0];
+    if(!h) return 'home';
+    return routes.indexOf(h) !== -1 ? h : 'home';
+  }
+  function goTo(route, push){
+    if(routes.indexOf(route)===-1) route='home';
+    $all('.page').forEach(function(p){p.classList.remove('active');});
+    var target = $('#page-'+route);
+    if(target) target.classList.add('active');
+    $all('[data-nav]').forEach(function(a){a.classList.toggle('active', a.getAttribute('data-nav')===route);});
+    document.title = route==='home' ? 'SocialEaz — All-in-One SaaS Marketplace & Business Platform' : 'SocialEaz — ' + route.charAt(0).toUpperCase()+route.slice(1);
+    window.scrollTo({top:0, behavior:'auto'});
+    closeMobileMenu();
+    if(push!==false) location.hash = '#/'+(route==='home'?'':route);
+    // (re)trigger reveal + counters for the visible page
+    requestAnimationFrame(function(){ initReveals(); });
+  }
+  window.addEventListener('hashchange', function(){ goTo(currentRoute(), false); });
+  $all('[data-nav]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      goTo(a.getAttribute('data-nav'));
+    });
+  });
+
+  /* ---------- header scroll state ---------- */
+  var header = $('#siteHeader');
+  window.addEventListener('scroll', function(){
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  /* ---------- mobile menu ---------- */
+  var hamburger = $('#hamburger'), mobileMenu = $('#mobileMenu');
+  function closeMobileMenu(){ hamburger.classList.remove('open'); mobileMenu.classList.remove('open'); }
+  hamburger.addEventListener('click', function(){
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  $all('.mobile-menu a').forEach(function(a){ a.addEventListener('click', closeMobileMenu); });
+
+  /* ---------- lang button (functional, scalable stub) ---------- */
+  $('#langBtn').addEventListener('click', function(){
+    showToast('Only English is available right now — more languages coming soon.');
+  });
+
+  /* ---------- toast ---------- */
+  var toast = $('#toast'), toastMsg = $('#toastMsg'), toastTimer;
+  function showToast(msg){
+    toastMsg.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 3200);
+  }
+
+  /* ---------- build feature cards ---------- */
+  var featGrid = $('#featGrid');
+  FEATURES.forEach(function(f){
+    var c = el('div','feat-card reveal');
+    c.innerHTML = '<div class="feat-icon">'+f.icon+'</div><h4>'+f.title+'</h4><p>'+f.desc+'</p><div class="feat-more">Learn more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>';
+    c.addEventListener('mousemove', function(e){
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100)+'%');
+      c.style.setProperty('--my', ((e.clientY-r.top)/r.height*100)+'%');
+    });
+    c.addEventListener('click', function(){ goTo('product'); });
+    featGrid.appendChild(c);
+  });
+
+  /* ---------- build services cards ---------- */
+  var svcGrid = $('#svcGrid');
+  SERVICES.forEach(function(s, i){
+    var c = el('div','svc-card reveal');
+    var listHtml = s.feats.map(function(f){return '<li>'+f+'</li>';}).join('');
+    c.innerHTML = '<span class="num">0'+(i+1)+'</span><h4>'+s.title+'</h4><p>'+s.desc+'</p><ul class="svc-list">'+listHtml+'</ul><span class="svc-cta">Explore in product demo →</span>';
+    c.addEventListener('click', function(){ goTo('product'); });
+    c.style.cursor='pointer';
+    svcGrid.appendChild(c);
+  });
+
+  /* ---------- interactive product demo (shared factory) ---------- */
+  function buildDemo(){
+    var wrap = el('div','demo-shell');
+    var tabsBar = el('div','demo-tabs');
+    var body = el('div','demo-body');
+    var sidebar = el('div','demo-sidebar');
+    SIDEBAR_ITEMS.forEach(function(item, i){
+      var a = el('a', i===0?'on':'', item);
+      sidebar.appendChild(a);
+    });
+    var panelsHost = el('div','',null);
+    panelsHost.style.width='100%';
+
+    DEMO_TABS.forEach(function(tab, idx){
+      var t = el('button','demo-tab'+(idx===0?' active':''), tab.label);
+      t.type='button';
+      t.addEventListener('click', function(){
+        $all('.demo-tab', tabsBar).forEach(function(x){x.classList.remove('active');});
+        t.classList.add('active');
+        $all('.demo-panel', panelsHost).forEach(function(p){p.classList.remove('active');});
+        var panel = panelsHost.querySelector('[data-key="'+tab.key+'"]');
+        panel.classList.add('active');
+        animateBars(panel);
+      });
+      tabsBar.appendChild(t);
+
+      var panel = el('div','demo-panel'+(idx===0?' active':''));
+      panel.setAttribute('data-key', tab.key);
+      var kpiHtml = tab.kpis.map(function(k){
+        return '<div class="demo-kpi"><span>'+k[0]+'</span><strong>'+k[1]+' <span style="font-size:11px;color:var(--success);">'+k[2]+'</span></strong></div>';
+      }).join('');
+      var barsHtml = tab.bars.map(function(h,i){return '<i style="height:'+h+'%; animation-delay:'+(i*0.05)+'s"></i>';}).join('');
+      var tableHtml = '';
+      if(tab.table){
+        tableHtml = '<table class="demo-table"><thead><tr>'+tab.table.head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr></thead><tbody>'+
+          tab.table.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+      }
+      panel.innerHTML = '<div class="demo-kpis">'+kpiHtml+'</div><div class="demo-chart">'+barsHtml+'</div>'+tableHtml;
+      panelsHost.appendChild(panel);
+    });
+
+    body.appendChild(sidebar);
+    body.appendChild(panelsHost);
+    wrap.appendChild(tabsBar);
+    wrap.appendChild(body);
+    return wrap;
+  }
+  function animateBars(panel){
+    $all('.demo-chart i', panel).forEach(function(bar){
+      bar.style.animation='none';
+      void bar.offsetHeight;
+      bar.style.animation=null;
+    });
+  }
+  $('#homeDemoMount').appendChild(buildDemo());
+  $('#productDemoMount').appendChild(buildDemo());
+
+  /* ---------- pricing toggle ---------- */
+  var sw = $('#pricingSwitch'), ptM = $('#ptMonthly'), ptY = $('#ptYearly');
+  var yearly = false;
+  function applyPricing(){
+    sw.classList.toggle('yearly', yearly);
+    sw.setAttribute('aria-checked', yearly);
+    ptM.classList.toggle('on', !yearly);
+    ptY.classList.toggle('on', yearly);
+    $all('.price-amount').forEach(function(a){
+      var val = yearly ? a.getAttribute('data-yearly') : a.getAttribute('data-monthly');
+      a.textContent = '$'+val;
+    });
+  }
+  function togglePricing(){ yearly = !yearly; applyPricing(); }
+  sw.addEventListener('click', togglePricing);
+  sw.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); togglePricing(); }});
+  applyPricing();
+
+  /* ---------- compare table ---------- */
+  var compareBtn = $('#compareBtn'), compareWrap = $('#compareWrap');
+  compareBtn.addEventListener('click', function(){
+    var open = compareWrap.classList.toggle('open');
+    compareBtn.textContent = open ? 'Compare Plans ▴' : 'Compare Plans ▾';
+  });
+
+  /* ---------- legal TOC scrollspy + smooth scroll ---------- */
+  function setupLegalToc(pageId, tocSelector){
+    var page = $(pageId);
+    if(!page) return;
+    var links = $all(tocSelector, page);
+    links.forEach(function(link){
+      link.addEventListener('click', function(e){
+        e.preventDefault();
+        var target = $('#'+link.getAttribute('data-target'));
+        if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+    var secs = $all('.legal-sec', page);
+    if(!secs.length) return;
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(l){l.classList.remove('on');});
+          var match = page.querySelector('.toc-link[data-target="'+en.target.id+'"]');
+          if(match) match.classList.add('on');
+        }
+      });
+    }, {rootMargin:'-40% 0px -50% 0px'});
+    secs.forEach(function(s){obs.observe(s);});
+  }
+  setupLegalToc('#page-terms', '.toc-link');
+  setupLegalToc('#page-privacy', '.toc-link');
+
+  /* ---------- form validation ---------- */
+  function validateField(input, cond, fieldWrap){
+    var ok = cond;
+    fieldWrap.classList.toggle('invalid', !ok);
+    input.classList.toggle('err', !ok);
+    return ok;
+  }
+  $('#loginFormEl').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = $('#loginEmail'), pass = $('#loginPass');
+    var okEmail = validateField(email, /^\S+@\S+\.\S+$/.test(email.value), $('#loginEmailField'));
+    var okPass = validateField(pass, pass.value.length>0, $('#loginPassField'));
+    if(okEmail && okPass){
+      $('#loginForm').style.display='none';
+      $('#loginSuccess').classList.add('show');
+      showToast('Login preview complete');
+    }
+  });
+  $('#registerFormEl').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name=$('#regName'), email=$('#regEmail'), pass=$('#regPass'), confirm=$('#regConfirm'), terms=$('#regTerms');
+    var okName = validateField(name, name.value.trim().length>0, $('#regNameField'));
+    var okEmail = validateField(email, /^\S+@\S+\.\S+$/.test(email.value), $('#regEmailField'));
+    var okPass = validateField(pass, pass.value.length>=8, $('#regPassField'));
+    var okConfirm = validateField(confirm, confirm.value===pass.value && confirm.value.length>0, $('#regConfirmField'));
+    if(!terms.checked){ showToast('Please accept the Terms & Privacy Policy to continue.'); return; }
+    if(okName && okEmail && okPass && okConfirm){
+      $('#registerForm').style.display='none';
+      $('#registerSuccess').classList.add('show');
+      showToast('Account preview created');
+    }
+  });
+
+  /* ---------- KPI count-up ---------- */
+  function animateCounters(scope){
+    $all('[data-count]', scope).forEach(function(node){
+      if(node.dataset.done) return;
+      var target = parseFloat(node.getAttribute('data-count'));
+      var decimal = node.getAttribute('data-decimal') ? parseInt(node.getAttribute('data-decimal')) : 0;
+      var dur = 1200, start = null;
+      function step(ts){
+        if(!start) start = ts;
+        var p = Math.min((ts-start)/dur, 1);
+        var val = target * p;
+        node.textContent = decimal ? val.toFixed(decimal) : Math.round(val);
+        if(p<1) requestAnimationFrame(step); else node.dataset.done='1';
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  animateCounters(document);
+
+  /* ---------- hero parallax ---------- */
+  var heroVisual = $('#heroVisual'), dashCard = $('#dashCard');
+  if(heroVisual && window.matchMedia('(prefers-reduced-motion: no-preference)').matches){
+    heroVisual.addEventListener('mousemove', function(e){
+      var r = heroVisual.getBoundingClientRect();
+      var px = (e.clientX - r.left)/r.width - 0.5;
+      var py = (e.clientY - r.top)/r.height - 0.5;
+      dashCard.style.transform = 'rotateY('+(-10 - px*6)+'deg) rotateX('+(4 - py*6)+'deg)';
+    });
+    heroVisual.addEventListener('mouseleave', function(){
+      dashCard.style.transform = 'rotateY(-10deg) rotateX(4deg)';
+    });
+  }
+
+  /* ---------- scroll reveal ---------- */
+  var revealObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); revealObs.unobserve(en.target); }
+    });
+  }, {threshold:0.12});
+  function initReveals(){
+    $all('.reveal').forEach(function(node){
+      if(!node.classList.contains('in')) revealObs.observe(node);
+    });
+  }
+  initReveals();
+
+  /* ---------- init route ---------- */
+  goTo(currentRoute(), false);
+
+})();
+</script>
+</body>
+</html>
